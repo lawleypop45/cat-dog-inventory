@@ -1,0 +1,20 @@
+# App + Caddy (automatic HTTPS). Set DOMAIN in a .env file next to this one.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+    volumes:
+      - inventory-data:/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to app:3000
+    volumes:
+      - caddy-data:/data
+    depends_on: [app]
+volumes:
+  inventory-data:
+  caddy-data:

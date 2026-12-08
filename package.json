@@ -1,0 +1,29 @@
+{
+  "name": "creekview-inventory",
+  "version": "1.0.0",
+  "description": "Inventory counting and ordering for Creekview Veterinary Hospital",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lawleypop45/cat-dog-inventory.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/lawleypop45/cat-dog-inventory/issues"
+  },
+  "homepage": "https://github.com/lawleypop45/cat-dog-inventory#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
