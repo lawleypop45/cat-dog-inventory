@@ -12,7 +12,7 @@ It replaces the Google Sheets workbook and keeps the same rules:
 | Who | Can do |
 |---|---|
 | **Staff** (own login) | Count items, mark items as ordered, receive deliveries, flag/clear backorders, view order + count history, print/export |
-| **Admin** (own login) | Everything staff can, plus add/edit/archive items, set reorder/par levels, vendors, areas, manage users, view the audit log |
+| **Admin** (own login) | Everything staff can, plus cancel orders, add/edit/archive items, set reorder/par levels, vendors, areas, manage users, view the audit log |
 
 Everything is stamped with the user name and time: counts, orders, deliveries,
 backorder flags, item/level edits, user changes, sign-ins and exports.

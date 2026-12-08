@@ -232,7 +232,7 @@ app.post('/api/orders/:id/receive', auth, (req, res) => {
   audit(req.user, 'order.receive', 'order', o.id, `Received ${qty} of "${o.item}" (${total}/${o.qty})${done ? ' - order closed' : ''}`);
   res.json({ order: getOrder(o.id), item: getItem(o.item_id) });
 });
-app.post('/api/orders/:id/cancel', auth, (req, res) => {
+app.post('/api/orders/:id/cancel', auth, admin, (req, res) => {
   const o = getOrder(id(req.params.id));
   if (!['ordered', 'partial'].includes(o.status)) bad('This order is already closed');
   const reason = str(req.body.reason, 300);

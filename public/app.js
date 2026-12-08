@@ -297,7 +297,7 @@ async function loadHistory() {
           <div class="meta">${orderPill(o)}<span><b>${n(o.qty)}</b>${o.unit ? ' ' + esc(o.unit) : ''} · ordered by <b>${esc(o.ordered_by)}</b> · ${esc(fmtDate(o.ordered_at))}${o.vendor ? ' · ' + esc(o.vendor) : ''}</span></div>
           ${o.received_at ? `<div class="meta">Received ${n(o.received_qty)} by ${esc(o.received_by)} · ${esc(fmtDate(o.received_at))}</div>` : ''}
           ${o.status === 'cancelled' ? `<div class="meta">Cancelled by ${esc(o.closed_by)} · ${esc(fmtDate(o.closed_at))}</div>` : ''}${o.note ? `<div class="meta">${esc(o.note)}</div>` : ''}</div>
-          ${['ordered', 'partial'].includes(o.status) ? `<div class="row no-print"><button class="btn sm primary" data-act="receive" data-id="${o.id}" data-item="${esc(o.item)}" data-left="${o.qty - o.received_qty}">${ic('truck')}Receive</button><button class="btn sm danger" data-act="cancel-order" data-id="${o.id}" data-item="${esc(o.item)}">Cancel</button></div>` : ''}</div>`).join('')
+          ${['ordered', 'partial'].includes(o.status) ? `<div class="row no-print"><button class="btn sm primary" data-act="receive" data-id="${o.id}" data-item="${esc(o.item)}" data-left="${o.qty - o.received_qty}">${ic('truck')}Receive</button>${isAdmin() ? `<button class="btn sm danger" data-act="cancel-order" data-id="${o.id}" data-item="${esc(o.item)}">Cancel</button>` : ''}</div>` : ''}</div>`).join('')
         || `<div class="empty"><b>No orders found</b>${h.status === 'open' ? 'Nothing is waiting on delivery.' : 'Try a different filter or search.'}</div>`;
     } else {
       const { counts } = await api(`/counts?q=${encodeURIComponent(h.q)}`);
