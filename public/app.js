@@ -82,7 +82,7 @@ const formData = (form) => Object.fromEntries([...new FormData(form)].map(([k, v
 function renderLogin(err) {
   closeDialog();
   $('#app').innerHTML = `<div class="login"><form class="card" id="loginForm">
-    <img src="/paw.svg" alt=""><h1>Creekview Inventory</h1><p class="muted">Sign in with your own account so counts and orders are logged under your name.</p>
+    <img class="full-logo" src="/logo-full.png" alt="Creekview Veterinary Center"><h1>Inventory</h1><p class="muted">Sign in with your own account so counts and orders are logged under your name.</p>
     ${err ? `<div class="err">${esc(err)}</div>` : ''}
     <label>Username<input type="text" name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
     <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
@@ -90,7 +90,7 @@ function renderLogin(err) {
 }
 function renderPassword(forced) {
   const body = `${forced ? '' : dlgHead('Change password')}
-    <form id="pwForm">${forced ? `<img src="/paw.svg" alt=""><h1>Set your password</h1><p class="muted">For security, choose a new password only you know before continuing.</p>` : ''}
+    <form id="pwForm">${forced ? `<img class="full-logo" src="/logo-full.png" alt="Creekview Veterinary Center"><h1>Set your password</h1><p class="muted">For security, choose a new password only you know before continuing.</p>` : ''}
     <div id="pwErr"></div>
     <label>Current${forced ? ' (temporary)' : ''} password<input type="password" name="current" autocomplete="current-password" required></label>
     <label>New password (8+ characters)<input type="password" name="next" autocomplete="new-password" minlength="8" required></label>
@@ -104,14 +104,14 @@ const NAV = [['home', 'Home', 'home'], ['count', 'Count', 'count'], ['order', 'O
 function renderShell() {
   const toOrder = S.items.filter((i) => statusOf(i) === 'ORDER' && !(i.on_order > 0)).length;
   $('#app').innerHTML = `<div class="shell"><nav class="nav">
-    <div class="brand"><img src="/paw.svg" alt=""><div>Creekview<small>Inventory</small></div></div>
+    <div class="brand"><img src="/logo-mark.png" alt=""><div>Creekview<small>Inventory</small></div></div>
     ${NAV.filter((v) => v[0] !== 'admin' || isAdmin()).map(([k, l, i]) => `<a href="#${k}" data-nav="${k}" class="${S.view === k ? 'on' : ''}">${ic(i)}<span>${l}</span>${k === 'order' && toOrder ? `<span class="badge">${toOrder}</span>` : ''}</a>`).join('')}
     <div class="me"><b>${esc(S.user.display_name)}</b>${esc(S.user.username)} · ${S.user.role}
       <div class="row"><button data-act="theme" title="Light / dark">${ic('moon')}</button><button data-act="pw" title="Change password">${ic('key')}</button><button data-act="logout">${ic('out')}Sign out</button></div></div>
   </nav><main id="main"></main></div>`;
   renderView();
 }
-const mobileTop = () => `<div class="mobile-top no-print"><img src="/paw.svg" alt=""><b class="grow">${esc(S.user.display_name)}</b>
+const mobileTop = () => `<div class="mobile-top no-print"><img src="/logo-mark.png" alt=""><b class="grow">${esc(S.user.display_name)}</b>
   <button class="icon-btn" data-act="theme" aria-label="Theme">${ic('moon')}</button><button class="icon-btn" data-act="pw" aria-label="Change password">${ic('key')}</button><button class="icon-btn" data-act="logout" aria-label="Sign out">${ic('out')}</button></div>`;
 function go(view) { if (location.hash !== '#' + view) location.hash = view; else route(); }
 function route() {
