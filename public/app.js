@@ -82,11 +82,11 @@ const formData = (form) => Object.fromEntries([...new FormData(form)].map(([k, v
 function renderLogin(err) {
   closeDialog();
   $('#app').innerHTML = `<div class="login"><form class="card" id="loginForm">
-    <img class="full-logo" src="/logo-full.png" alt="Creekview Veterinary Center"><h1>Inventory</h1><p class="muted">Sign in with your own account so counts and orders are logged under your name.</p>
+    <img class="full-logo" src="/logo-full.png" alt="Creekview Veterinary Center"><h1>Log in</h1>
     ${err ? `<div class="err">${esc(err)}</div>` : ''}
     <label>Username<input type="text" name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
     <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-    <button class="btn primary">Sign in</button></form></div>`;
+    <button class="btn primary">Log in</button></form></div>`;
 }
 function renderPassword(forced) {
   const body = `${forced ? '' : dlgHead('Change password')}
@@ -154,7 +154,7 @@ function viewHome() {
 // ---------- count ----------
 function viewCount() {
   const c = S.count;
-  return `<div class="head"><div class="grow"><h1>Count</h1><p class="muted">Tap + / − or type the number, then ✓. Each save is logged with your name and the time.</p></div></div>
+  return `<div class="head"><div class="grow"><h1>Count</h1><p class="muted">Tap + / − or type the number, then ✓ to save.</p></div></div>
     <div class="chips no-print" id="areaChips">${[{ id: 'all', name: 'All areas' }, ...S.areas].map((a) => `<button class="chip ${String(c.area) === String(a.id) ? 'on' : ''}" data-act="c-area" data-id="${a.id}">${esc(a.name)}</button>`).join('')}</div>
     <div class="row wrap no-print" style="margin-bottom:10px"><div class="search">${ic('search')}<input type="search" id="cq" placeholder="Search items…" value="${esc(c.q)}"></div></div>
     <div class="chips no-print" id="fChips"></div>
@@ -245,7 +245,7 @@ const vendorList = () => `<datalist id="vendors">${[...new Set(S.items.map((i) =
 
 // ---------- order ----------
 function viewOrder() {
-  return `<div class="head"><div class="grow"><h1>Order list</h1><p class="muted">Items at or below their reorder point. Tick what you ordered, then mark it - your name and the time are recorded.</p></div>
+  return `<div class="head"><div class="grow"><h1>Order list</h1><p class="muted">Items at or below their reorder point. Tick what you ordered, then mark it as ordered.</p></div>
       <div class="row no-print"><button class="btn sm" data-act="print">${ic('print')}Print</button><a class="btn sm" href="/api/export/order-list.csv">${ic('down')}CSV</a></div></div>
     <div class="row wrap no-print" style="margin-bottom:12px"><div class="tabs" style="margin:0">${[['vendor', 'By vendor'], ['area', 'By area']].map(([k, l]) => `<button class="${S.order.group === k ? 'on' : ''}" data-act="o-group" data-g="${k}">${l}</button>`).join('')}</div>
       <button class="btn sm right" data-act="o-all">Select all</button></div>
